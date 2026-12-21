@@ -5,7 +5,7 @@
 
 [中文](README.md) | English
 
-A reusable **DSH skill** that produces high-quality, behaviour-preserving, verifiable **code-refactoring prompts**.
+A reusable **DSH skill** that produces high-quality, behaviour-preserving, verifiable **code-refactoring prompts**. Prompts now require a fixed scope, a file-by-file read of all source files, and evidence for every risk before completion can be claimed. Sampling or a superficial scan is not completion evidence.
 
 It distils the "information density caps quality" methodology into ready-to-paste structured prompts: three tiers (A vague / B structured / C context + acceptance criteria), an eight-segment skeleton, 13 specialised variants, per-language guidance for 12 languages, and end-to-end workflows. Two quality gates keep it honest: behaviour-baseline (characterisation) tests and Guard Clauses. The samples are not decorative: 7 runnable examples (Python / Go / Rust / TypeScript / C# / Java / SQL) are executed for real in CI, and the master templates plus the 12 specialised variants that carry a prompt block are audited in CI.
 
@@ -66,6 +66,7 @@ code-refactor-prompts/
 - **Three tiers**: pick A/B/C by risk; critical refactors always use "context + acceptance criteria".
 - **Eight-segment skeleton**: role, context, code, hard constraints, goals, acceptance criteria, output format, guard clauses.
 - **Verifiable equivalence**: replaces "keep behaviour unchanged" with a runnable test command or input → expected cases.
+- **Complete source audit gate**: read every file in scope, verify each risk with evidence, and return `AUDIT_INCOMPLETE` / `NEEDS_HUMAN` for anything unread or unresolved.
 - **Guard clauses**: `NO_CODE_PROVIDED` when no code, `NO_REFACTORING_NEEDED` when nothing to fix.
 - **Per-language guidance**: Java, Python, JS/TS, React, Go, Rust, C#, C++, SQL, Kotlin, Swift, Ruby, PHP.
 - **End-to-end workflows**: review-first, legacy baseline, multi-file batching, iterative repair.
@@ -154,7 +155,7 @@ Then in `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/f-e-n-g-0531/code-refactor-prompts
-    rev: v1.21.0
+    rev: v1.22.0
     hooks:
       - id: code-refactor-prompt-check
 ```
@@ -175,7 +176,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0        # changed-only needs the full history
-      - uses: f-e-n-g-0531/code-refactor-prompts@v1.21.0
+      - uses: f-e-n-g-0531/code-refactor-prompts@v1.22.0
         with:
           changed-only: true     # only prompts changed in this PR; otherwise files is used (repo root by default)
           strict: true           # warnings fail too

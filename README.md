@@ -5,7 +5,7 @@
 
 中文 | [English](README.en.md)
 
-一个用于生成高质量、行为等价、可验收的 **代码重构提示词** 的可复用技能（DSH Skill）。
+一个用于生成高质量、行为等价、可验收的 **代码重构提示词** 的可复用技能（DSH Skill）。重构提示词还要求先固定范围并逐文件通读全部源码，逐项核实风险后才能声明完成，粗略浏览或抽样检查不构成完成依据。
 
 本技能把「信息密度决定质量上限」的方法论沉淀为可直接加载、可直接粘贴使用的结构化提示词体系：三档策略（A 模糊 / B 结构化 / C 上下文＋验收标准）、八段式骨架、13 个专项变体、分语言定制参考、端到端工作流，并以「行为基线测试 + 可验证验收标准」和 Guard Clauses 作为两道质量防线。样例代码不是纸面内容：7 个可执行样例（Python / Go / Rust / TypeScript / C# / Java / SQL）由 CI 真实执行验证；默认模板、英文模板与含提示词块的专项变体也由同一检查器做分级审计。
 
@@ -66,6 +66,7 @@ code-refactor-prompts/
 - **三档策略**：按风险与场景在 A/B/C 三档间选择，关键重构必用「上下文 + 验收标准」。
 - **八段式骨架**：角色、上下文、待重构代码、硬约束、重构目标、验收标准、输出格式、守卫，缺一不可。
 - **行为等价可验收**：用「行为基线测试 + 可验证验收标准」取代空泛的「保持行为不变」。
+- **完整源码核查门槛**：逐文件通读范围内全部源码，逐项记录风险证据；未读或待核实项返回 `AUDIT_INCOMPLETE` / `NEEDS_HUMAN`。
 - **Guard Clauses 防废话**：无代码输出 NO_CODE_PROVIDED，无问题输出 NO_REFACTORING_NEEDED。
 - **端到端工作流**：评审驱动重构、遗留代码先锁行为基线、多文件分批验收、AI 输出后的迭代修复。
 - **分语言定制**：Java / Python / JS-TS / React / Go / Rust / C# / C++ / SQL / Kotlin / Swift / Ruby / PHP 的惯用手法、测试命令与红线。
@@ -155,7 +156,7 @@ pre-commit install
 ```yaml
 repos:
   - repo: https://github.com/f-e-n-g-0531/code-refactor-prompts
-    rev: v1.21.0
+    rev: v1.22.0
     hooks:
       - id: code-refactor-prompt-check
 ```
@@ -176,7 +177,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0        # changed-only 需要完整历史
-      - uses: f-e-n-g-0531/code-refactor-prompts@v1.21.0
+      - uses: f-e-n-g-0531/code-refactor-prompts@v1.22.0
         with:
           changed-only: true     # 只检查本 PR 变更的提示词；不设置时检查 files（默认整个仓库）
           strict: true           # 警告也算失败
