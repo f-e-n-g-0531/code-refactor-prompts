@@ -1,10 +1,10 @@
 ---
 name: code-refactor-prompts
-description: Compose high-quality, behavior-preserving code refactoring prompts. Use when the user asks how to write a refactoring/optimization prompt, wants a reusable prompt template, or needs AI to refactor, de-smell, or optimize code safely. Distill every prompt into role, context, code, hard constraints, refactoring goals, verifiable acceptance criteria, output format, and guard clauses; never let "keep behavior unchanged" go untested.
+description: 编写或改进可直接交给 AI 的代码重构提示词，把“保持行为不变”落实为基线测试和可验证的验收标准。适用于“给我一个重构模板”“怎么让 AI 拆分长函数、消除重复代码又不改接口”“帮我给这段优化提示词补回归用例”。不用于只要求直接改代码、修复故障、开发新功能或润色通用提示词的任务。Create or review behavior-preserving refactoring prompts and reusable templates with testable acceptance criteria.
 license: MIT
 metadata:
   author: f-e-n-g-0531
-  version: "1.22.0"
+  version: "1.22.1"
 ---
 
 # 代码重构优化提示词
